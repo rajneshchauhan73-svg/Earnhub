@@ -7,10 +7,6 @@
   <meta name="description" content="EarnHub — Work Online. Earn Rewards. Complete demo tasks, daily check-ins, spin rewards, and explore wallet & referral workflows." />
   <title>EarnHub — Work Online. Earn Rewards.</title>
   <style>
-    /* ==========================================================================
-       EarnHub Design System — Dark Navy, Electric Blue & Cyan
-       Inspired by HeroWallet task-list aesthetics
-       ========================================================================== */
     :root {
       --bg-primary: #060c1d;
       --bg-secondary: #0b142b;
@@ -25,7 +21,6 @@
       --text-muted: #64748b;
 
       --accent-blue: #2563eb;
-      --accent-blue-hover: #1d4ed8;
       --accent-cyan: #06b6d4;
       --accent-cyan-bright: #22d3ee;
       --accent-gold: #f59e0b;
@@ -34,7 +29,6 @@
       --accent-green-soft: rgba(16, 185, 129, 0.14);
       --accent-red: #ef4444;
       --accent-red-soft: rgba(239, 68, 68, 0.14);
-      --accent-purple: #8b5cf6;
 
       --gradient-primary: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
       --gradient-card: linear-gradient(145deg, rgba(23, 38, 74, 0.92) 0%, rgba(13, 23, 48, 0.96) 100%);
@@ -49,7 +43,7 @@
       --radius-lg: 18px;
       --radius-xl: 24px;
 
-      --sidebar-width: 260px;
+      --sidebar-width: 256px;
       --topbar-height: 70px;
       --bottom-nav-height: 68px;
       --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
@@ -61,13 +55,8 @@
       padding: 0;
     }
 
-    html {
-      scroll-behavior: smooth;
-      -webkit-tap-highlight-color: transparent;
-    }
-
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       background-color: var(--bg-primary);
       background-image:
         radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.14), transparent 36%),
@@ -78,7 +67,7 @@
       overflow-x: hidden;
     }
 
-    button, input, select, textarea {
+    button, input, select {
       font-family: inherit;
       color: inherit;
     }
@@ -89,38 +78,12 @@
       background: none;
     }
 
-    a {
-      color: var(--accent-cyan-bright);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    /* Scrollbar */
-    ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-primary);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #223461;
-      border-radius: 99px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #2f4682;
-    }
-
-    /* Layout Shell */
     .app-shell {
       display: flex;
       min-height: 100vh;
     }
 
-    /* Desktop Sidebar */
+    /* Sidebar */
     .sidebar {
       width: var(--sidebar-width);
       background: rgba(11, 20, 43, 0.96);
@@ -133,16 +96,16 @@
       left: 0;
       bottom: 0;
       z-index: 90;
-      transition: transform 0.28s ease;
+      transition: transform 0.26s ease;
     }
 
     .sidebar-brand {
-      padding: 22px 20px;
+      padding: 20px;
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand-lockup {
@@ -152,78 +115,50 @@
     }
 
     .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: var(--gradient-primary);
       display: grid;
       place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
       box-shadow: var(--shadow-glow);
-      flex-shrink: 0;
     }
 
     .brand-text h1 {
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #fff;
       line-height: 1.1;
     }
 
     .brand-text span {
       font-size: 0.72rem;
       color: var(--accent-cyan-bright);
-      font-weight: 500;
       display: block;
       margin-top: 2px;
     }
 
-    .sidebar-close-btn {
-      display: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-secondary);
-      place-items: center;
-    }
-
     .sidebar-nav {
-      padding: 16px 12px;
+      padding: 14px 12px;
       flex: 1;
-      overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .nav-section-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      padding: 8px 14px 4px;
-      font-weight: 700;
-    }
-
     .nav-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
+      gap: 11px;
+      padding: 11px 14px;
       border-radius: var(--radius-md);
       color: var(--text-secondary);
       font-weight: 600;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       transition: var(--transition);
       width: 100%;
       text-align: left;
-    }
-
-    .nav-item svg {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
     }
 
     .nav-item:hover {
@@ -235,21 +170,6 @@
       background: linear-gradient(90deg, rgba(37, 99, 235, 0.24), rgba(6, 182, 212, 0.14));
       color: #fff;
       border: 1px solid rgba(34, 211, 238, 0.25);
-      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.16);
-    }
-
-    .nav-item.active svg {
-      color: var(--accent-cyan-bright);
-    }
-
-    .nav-badge {
-      margin-left: auto;
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: rgba(6, 182, 212, 0.18);
-      color: var(--accent-cyan-bright);
     }
 
     .sidebar-footer {
@@ -257,24 +177,16 @@
       border-top: 1px solid var(--border-subtle);
     }
 
-    .demo-status-box {
+    .demo-note {
       background: rgba(245, 158, 11, 0.1);
       border: 1px solid rgba(245, 158, 11, 0.26);
       border-radius: var(--radius-md);
       padding: 11px 12px;
       font-size: 0.76rem;
       color: #fde68a;
-      line-height: 1.45;
     }
 
-    .demo-status-box strong {
-      display: block;
-      color: #fbbf24;
-      margin-bottom: 2px;
-      font-size: 0.78rem;
-    }
-
-    /* Main Content Wrapper */
+    /* Main Content */
     .main-wrapper {
       flex: 1;
       margin-left: var(--sidebar-width);
@@ -283,17 +195,16 @@
       min-width: 0;
     }
 
-    /* Sticky Topbar */
     .topbar {
       height: var(--topbar-height);
-      background: rgba(6, 12, 29, 0.82);
+      background: rgba(6, 12, 29, 0.85);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 0 24px;
+      padding: 0 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       position: sticky;
       top: 0;
       z-index: 60;
@@ -302,45 +213,23 @@
     .topbar-left {
       display: flex;
       align-items: center;
-      gap: 12px;
-      min-width: 0;
+      gap: 10px;
+      flex: 1;
     }
 
     .mobile-menu-btn {
       display: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
       place-items: center;
-      flex-shrink: 0;
-    }
-
-    .mobile-brand-inline {
-      display: none;
-      align-items: center;
-      gap: 9px;
-      font-weight: 800;
-      font-size: 1.05rem;
     }
 
     .topbar-search {
-      position: relative;
-      width: 310px;
+      width: 290px;
       max-width: 100%;
-    }
-
-    .topbar-search svg {
-      position: absolute;
-      left: 13px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 17px;
-      height: 17px;
-      color: var(--text-muted);
-      pointer-events: none;
     }
 
     .topbar-search input {
@@ -348,23 +237,19 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 9px 14px 9px 39px;
+      padding: 9px 14px;
       font-size: 0.88rem;
-      color: var(--text-primary);
-      transition: var(--transition);
     }
 
     .topbar-search input:focus {
       outline: none;
       border-color: var(--accent-cyan);
-      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.14);
     }
 
     .topbar-right {
       display: flex;
       align-items: center;
       gap: 10px;
-      flex-shrink: 0;
     }
 
     .coin-pill {
@@ -378,129 +263,19 @@
       font-weight: 700;
       font-size: 0.88rem;
       color: #fde68a;
-      transition: var(--transition);
     }
 
-    .coin-pill:hover {
-      transform: translateY(-1px);
-      border-color: rgba(245, 158, 11, 0.6);
-    }
-
-    .coin-icon {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #1e1b4b;
-      display: grid;
-      place-items: center;
-      font-size: 0.72rem;
-      font-weight: 900;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.45);
-    }
-
-    .demo-tag-mini {
-      font-size: 0.63rem;
-      background: rgba(245, 158, 11, 0.25);
-      color: #fbbf24;
-      padding: 1px 6px;
-      border-radius: 6px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-    }
-
-    .user-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      padding: 5px 12px 5px 6px;
-      border-radius: 99px;
-      transition: var(--transition);
-    }
-
-    .user-chip:hover {
-      background: var(--bg-surface-hover);
-      border-color: var(--border-accent);
-    }
-
-    .avatar-circle {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: var(--gradient-primary);
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: #fff;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .avatar-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .user-chip-name {
-      font-size: 0.84rem;
-      font-weight: 600;
-      max-width: 120px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Google Auth Button */
-    .btn-google {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: #ffffff;
-      color: #1f2937;
-      font-weight: 700;
-      font-size: 0.88rem;
-      padding: 9px 16px;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-      transition: var(--transition);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-    }
-
-    .btn-google:hover {
-      background: #f8fafc;
-      transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.22);
-    }
-
-    .btn-google:active {
-      transform: translateY(0);
-    }
-
-    .btn-google-sm {
-      padding: 7px 13px;
-      font-size: 0.82rem;
-      border-radius: 99px;
-    }
-
-    /* Page Container */
     .page-container {
       flex: 1;
-      padding: 24px;
-      max-width: 1220px;
+      padding: 22px;
+      max-width: 1200px;
       width: 100%;
       margin: 0 auto;
     }
 
     .section-view {
       display: none;
-      animation: fadeSlide 0.24s ease;
+      animation: fadeSlide 0.22s ease;
     }
 
     .section-view.active {
@@ -508,169 +283,34 @@
     }
 
     @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Common Cards & Buttons */
-    .card {
-      background: var(--gradient-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #fff;
-    }
-
-    .section-subtitle {
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      border-radius: var(--radius-sm);
-      font-weight: 700;
-      font-size: 0.88rem;
-      transition: var(--transition);
-    }
-
-    .btn-primary {
-      background: var(--gradient-primary);
-      color: #fff;
-      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.32);
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
-    }
-
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: var(--border-accent);
-    }
-
-    .btn-danger {
-      background: var(--accent-red-soft);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.32);
-    }
-
-    .btn-danger:hover {
-      background: rgba(239, 68, 68, 0.24);
-    }
-
-    .btn:disabled {
-      opacity: 0.52;
-      cursor: not-allowed;
-      transform: none !important;
-    }
-
-    /* Security / Demo Notice Banner */
-    .security-banner {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      background: rgba(6, 182, 212, 0.09);
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      border-radius: var(--radius-md);
-      padding: 13px 16px;
-      margin-bottom: 20px;
-      font-size: 0.84rem;
-      color: #cffafe;
-    }
-
-    .security-banner svg {
-      width: 20px;
-      height: 20px;
-      color: var(--accent-cyan-bright);
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    /* HOME Hero */
     .hero-banner {
       background: var(--gradient-hero);
       border: 1px solid rgba(56, 189, 248, 0.24);
       border-radius: var(--radius-xl);
-      padding: 26px;
+      padding: 24px;
       display: grid;
       grid-template-columns: 1.4fr 1fr;
-      gap: 22px;
+      gap: 20px;
       align-items: center;
-      margin-bottom: 22px;
-      position: relative;
-      overflow: hidden;
+      margin-bottom: 20px;
       box-shadow: var(--shadow-md);
     }
 
-    .hero-banner::after {
-      content: '';
-      position: absolute;
-      right: -50px;
-      top: -60px;
-      width: 240px;
-      height: 240px;
-      background: radial-gradient(circle, rgba(34, 211, 238, 0.2), transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--accent-cyan-bright);
-      background: rgba(6, 182, 212, 0.14);
-      border: 1px solid rgba(34, 211, 238, 0.28);
-      padding: 4px 11px;
-      border-radius: 99px;
-      margin-bottom: 12px;
-    }
-
     .hero-title {
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       font-weight: 800;
-      letter-spacing: -0.025em;
       line-height: 1.2;
-      margin-bottom: 8px;
+      margin: 8px 0;
     }
 
     .hero-desc {
       color: var(--text-secondary);
-      font-size: 0.94rem;
-      margin-bottom: 18px;
-      max-width: 540px;
+      font-size: 0.92rem;
+      margin-bottom: 16px;
     }
 
     .hero-actions {
@@ -681,136 +321,70 @@
 
     .hero-balance-card {
       background: rgba(6, 12, 29, 0.65);
-      backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: var(--radius-lg);
-      padding: 20px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .hero-profile-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .balance-label {
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      padding: 18px;
     }
 
     .balance-amount {
-      font-size: 2rem;
+      font-size: 1.9rem;
       font-weight: 800;
-      color: #fff;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 4px 0 6px;
+      margin: 6px 0;
     }
 
-    .balance-sub {
-      font-size: 0.78rem;
-      color: var(--accent-cyan-bright);
-    }
-
-    /* Stats Grid */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
-    .stat-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .stat-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
-
-    .stat-icon.blue { background: rgba(37, 99, 235, 0.18); color: #60a5fa; }
-    .stat-icon.cyan { background: rgba(6, 182, 212, 0.18); color: #22d3ee; }
-    .stat-icon.gold { background: rgba(245, 158, 11, 0.18); color: #fbbf24; }
-    .stat-icon.green { background: rgba(16, 185, 129, 0.18); color: #34d399; }
-
-    .stat-info span {
-      display: block;
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-    }
-
-    .stat-info strong {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    /* Featured Rewards Strip */
-    .featured-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .featured-card {
-      background: linear-gradient(155deg, #132247 0%, #0e1936 100%);
+    .stat-card, .card {
+      background: var(--gradient-card);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
       padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .stat-card strong {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.88rem;
       transition: var(--transition);
     }
 
-    .featured-card:hover {
-      border-color: var(--border-accent);
-      transform: translateY(-2px);
+    .btn-primary {
+      background: var(--gradient-primary);
+      color: #fff;
     }
 
-    .featured-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    /* HeroWallet-Inspired Task Cards */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
     }
 
     .filter-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-bottom: 16px;
     }
 
     .chip {
@@ -821,44 +395,12 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       color: var(--text-secondary);
-      transition: var(--transition);
-    }
-
-    .chip:hover {
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.25);
     }
 
     .chip.active {
       background: var(--gradient-primary);
       color: #fff;
       border-color: transparent;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
-    }
-
-    .tasks-search-inline {
-      position: relative;
-      min-width: 240px;
-      flex: 0 1 300px;
-    }
-
-    .tasks-search-inline input {
-      width: 100%;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 9px 14px 9px 38px;
-      font-size: 0.86rem;
-    }
-
-    .tasks-search-inline svg {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 16px;
-      height: 16px;
-      color: var(--text-muted);
     }
 
     .task-list {
@@ -874,244 +416,64 @@
       padding: 18px;
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       gap: 14px;
-      transition: var(--transition);
-      position: relative;
     }
 
-    .task-card:hover {
-      border-color: rgba(34, 211, 238, 0.36);
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
-    .task-card-top {
+    .task-top {
       display: flex;
+      gap: 12px;
       align-items: flex-start;
-      gap: 14px;
     }
 
-    .task-logo {
-      width: 52px;
-      height: 52px;
-      border-radius: 15px;
+    .task-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: rgba(37, 99, 235, 0.2);
+      border: 1px solid var(--border-accent);
       display: grid;
       place-items: center;
-      flex-shrink: 0;
       font-weight: 800;
-      font-size: 1.15rem;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
-    }
-
-    .task-meta {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .task-badges {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 5px;
-    }
-
-    .badge {
-      font-size: 0.66rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      padding: 2px 8px;
-      border-radius: 6px;
-      text-transform: uppercase;
-    }
-
-    .badge-new {
-      background: rgba(6, 182, 212, 0.2);
       color: var(--accent-cyan-bright);
-      border: 1px solid rgba(34, 211, 238, 0.3);
+      flex-shrink: 0;
     }
 
-    .badge-limited {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.32);
-    }
-
-    .badge-demo {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.3);
-    }
-
-    .task-name {
-      font-size: 1.04rem;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .task-desc {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-
-    .task-card-bottom {
+    .task-bottom {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
-      flex-wrap: wrap;
     }
 
-    .task-reward-status {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .reward-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .reward-badge {
       background: var(--accent-gold-soft);
-      border: 1px solid rgba(245, 158, 11, 0.34);
+      border: 1px solid rgba(245, 158, 11, 0.35);
       color: #fde68a;
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 5px 11px;
-      border-radius: 99px;
-    }
-
-    .status-pill {
-      font-size: 0.74rem;
-      font-weight: 700;
       padding: 4px 10px;
       border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
     }
 
-    .status-available {
-      background: rgba(37, 99, 235, 0.18);
-      color: #93c5fd;
-    }
-
-    .status-completed {
-      background: var(--accent-green-soft);
-      color: #6ee7b7;
-    }
-
-    /* Extra Rewards */
-    .extra-grid {
+    .two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-
-    .spin-wheel-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       gap: 16px;
-      padding: 10px 0;
-    }
-
-    .wheel-stage {
-      position: relative;
-      width: 230px;
-      height: 230px;
-    }
-
-    .wheel-pointer {
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 0;
-      height: 0;
-      border-left: 12px solid transparent;
-      border-right: 12px solid transparent;
-      border-top: 22px solid #22d3ee;
-      z-index: 5;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
-    }
-
-    .wheel-disc {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      border: 5px solid #22d3ee;
-      box-shadow: 0 0 28px rgba(6, 182, 212, 0.25);
-      background: conic-gradient(
-        #1e3a8a 0deg 60deg,
-        #0e7490 60deg 120deg,
-        #1d4ed8 120deg 180deg,
-        #0f766e 180deg 240deg,
-        #312e81 240deg 300deg,
-        #0284c7 300deg 360deg
-      );
-      transition: transform 3.8s cubic-bezier(0.17, 0.67, 0.14, 1);
-      position: relative;
-    }
-
-    .wheel-label {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: #fff;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
-      transform-origin: 0 0;
-      pointer-events: none;
-    }
-
-    .wheel-center-cap {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: #0b142b;
-      border: 3px solid #22d3ee;
-      display: grid;
-      place-items: center;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #22d3ee;
-      z-index: 4;
-    }
-
-    /* Wallet */
-    .wallet-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-
-    .wallet-summary-cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
       margin-bottom: 18px;
     }
 
     .form-group {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .form-label {
       display: block;
       font-size: 0.82rem;
-      font-weight: 600;
       color: var(--text-secondary);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .form-control {
@@ -1119,289 +481,438 @@
       background: rgba(6, 12, 29, 0.75);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
-      padding: 10px 13px;
-      font-size: 0.9rem;
-      color: var(--text-primary);
-      transition: var(--transition);
+      padding: 10px 12px;
+      font-size: 0.88rem;
     }
 
-    .form-control:focus {
-      outline: none;
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.15);
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-
-    .tab-switch {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: rgba(6, 12, 29, 0.65);
-      padding: 5px;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
-      margin-bottom: 16px;
-    }
-
-    .tab-switch button {
-      padding: 9px;
-      border-radius: 9px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-      transition: var(--transition);
-    }
-
-    .tab-switch button.active {
-      background: var(--gradient-primary);
-      color: #fff;
-    }
-
-    /* Transaction / History List */
     .tx-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
+      margin-top: 12px;
     }
 
     .tx-item {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      align-items: center;
       background: rgba(6, 12, 29, 0.55);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: 12px 14px;
+      font-size: 0.86rem;
     }
 
-    .tx-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .tx-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      font-weight: 800;
-    }
-
-    .tx-icon.credit { background: var(--accent-green-soft); color: #34d399; }
-    .tx-icon.debit { background: rgba(245, 158, 11, 0.16); color: #fbbf24; }
-
-    .tx-title {
-      font-size: 0.89rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .tx-sub {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .tx-right {
-      text-align: right;
-      flex-shrink: 0;
-    }
-
-    .tx-amount {
-      font-weight: 800;
-      font-size: 0.92rem;
-    }
-
-    .tx-amount.credit { color: #34d399; }
-    .tx-amount.debit { color: #fbbf24; }
-
-    /* Refer & Earn */
-    .refer-hero {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.24), rgba(6, 182, 212, 0.15));
-      border: 1px solid rgba(34, 211, 238, 0.3);
-      border-radius: var(--radius-xl);
-      padding: 24px;
-      margin-bottom: 18px;
-    }
-
-    .code-copy-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: rgba(6, 12, 29, 0.8);
-      border: 1px dashed rgba(34, 211, 238, 0.45);
-      border-radius: var(--radius-md);
-      padding: 12px 16px;
-      margin: 14px 0;
-    }
-
-    .ref-code-text {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 1.25rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      color: var(--accent-cyan-bright);
-    }
-
-    /* Profile */
-    .profile-grid {
-      display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 18px;
-    }
-
-    .profile-avatar-lg {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      margin: 0 auto 12px;
-      background: var(--gradient-primary);
-      display: grid;
-      place-items: center;
-      font-size: 2rem;
-      font-weight: 800;
-      color: #fff;
-      overflow: hidden;
-      border: 3px solid rgba(34, 211, 238, 0.45);
-    }
-
-    .profile-avatar-lg img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 0;
-      border-bottom: 1px solid var(--border-subtle);
-      font-size: 0.88rem;
-    }
-
-    .info-row span:first-child {
-      color: var(--text-secondary);
-    }
-
-    .info-row strong {
-      color: #fff;
-      text-align: right;
-      word-break: break-all;
-    }
-
-    /* Footer */
-    .site-footer {
-      border-top: 1px solid var(--border-subtle);
-      background: rgba(11, 20, 43, 0.72);
-      padding: 24px;
-      margin-top: 28px;
-    }
-
-    .footer-inner {
-      max-width: 1220px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-links button {
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      font-weight: 500;
-      transition: var(--transition);
-    }
-
-    .footer-links button:hover {
-      color: var(--accent-cyan-bright);
-    }
-
-    .footer-copy {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    /* Mobile Bottom Navigation */
-    .bottom-nav {
-      display: none;
+    .toast {
       position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: var(--bottom-nav-height);
-      background: rgba(11, 20, 43, 0.96);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border-subtle);
-      z-index: 80;
-      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-    }
-
-    .bottom-nav-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      color: var(--text-secondary);
-      font-size: 0.69rem;
-      font-weight: 600;
+      bottom: 24px;
+      right: 24px;
+      background: #102147;
+      border: 1px solid var(--border-accent);
+      color: #fff;
+      padding: 12px 18px;
       border-radius: 12px;
-      transition: var(--transition);
-    }
-
-    .bottom-nav-btn svg {
-      width: 21px;
-      height: 21px;
-    }
-
-    .bottom-nav-btn.active {
-      color: var(--accent-cyan-bright);
-      background: rgba(6, 182, 212, 0.12);
-    }
-
-    /* Modals */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 7, 18, 0.78);
-      backdrop-filter: blur(6px);
-      z-index: 120;
+      box-shadow: var(--shadow-md);
+      z-index: 200;
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
-    .modal-backdrop.open {
-      display: flex;
+    .toast.show {
+      display: block;
       animation: fadeSlide 0.2s ease;
     }
 
-    .modal-box {
-      width: 100%;
-      max-width: 540px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: #0f1b38;
-      border: 1px solid rgba(56, 189, 248, 0.
+    .bottom-nav {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .hero-banner, .stats-grid, .task-list, .two-col {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-wrapper {
+        margin-left: 0;
+        padding-bottom: var(--bottom-nav-height);
+      }
+      .mobile-menu-btn {
+        display: grid;
+      }
+      .bottom-nav {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: var(--bottom-nav-height);
+        background: rgba(11, 20, 43, 0.96);
+        border-top: 1px solid var(--border-subtle);
+        z-index: 80;
+      }
+      .bottom-nav button {
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+      }
+      .bottom-nav button.active {
+        color: var(--accent-cyan-bright);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-lockup">
+          <div class="brand-logo">E</div>
+          <div class="brand-text">
+            <h1>EarnHub</h1>
+            <span>Rewards &amp; Tasks</span>
+          </div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="home">Home</button>
+        <button class="nav-item" data-tab="tasks">Tasks</button>
+        <button class="nav-item" data-tab="rewards">Daily &amp; Spin</button>
+        <button class="nav-item" data-tab="wallet">Wallet &amp; Refer</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="demo-note">
+          <strong>Demo Mode</strong>
+          Coins aur transactions browser storage mein save hote hain.
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
+          <div class="topbar-search">
+            <input type="search" id="searchInput" placeholder="Search tasks..." />
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="coin-pill">
+            <span>🪙</span>
+            <span id="topCoins">0</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="page-container">
+        <!-- HOME -->
+        <section class="section-view active" id="view-home">
+          <div class="hero-banner">
+            <div>
+              <span style="color: var(--accent-cyan-bright); font-size: 0.8rem; font-weight: 700;">EARNHUB DASHBOARD</span>
+              <h2 class="hero-title">Work Online. Earn Demo Rewards.</h2>
+              <p class="hero-desc">Tasks complete karein, daily check-in aur spin se coins collect karein, aur wallet &amp; referral flow test karein.</p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" onclick="switchTab('tasks')">Explore Tasks</button>
+                <button class="btn btn-secondary" onclick="switchTab('rewards')">Daily Check-in &amp; Spin</button>
+              </div>
+            </div>
+            <div class="hero-balance-card">
+              <div style="font-size: 0.82rem; color: var(--text-secondary);">Available Balance</div>
+              <div class="balance-amount">🪙 <span id="heroCoins">0</span></div>
+              <div style="font-size: 0.8rem; color: var(--accent-cyan-bright); margin-bottom: 12px;">Active Referral Code: <strong id="refCodeDisplay">EARN2026</strong></div>
+              <button class="btn btn-secondary" style="width: 100%;" onclick="switchTab('wallet')">Open Wallet</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span>Total Balance</span>
+              <strong id="statBalance">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>Completed Tasks</span>
+              <strong id="statCompleted">0</strong>
+            </div>
+            <div class="stat-card">
+              <span>Daily Streak</span>
+              <strong id="statStreak">0 Days</strong>
+            </div>
+            <div class="stat-card">
+              <span>Referral Bonus</span>
+              <strong id="statRef">0</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- TASKS -->
+        <section class="section-view" id="view-tasks">
+          <h2 style="font-size: 1.35rem; font-weight: 800; margin-bottom: 12px;">Available Tasks</h2>
+          <div class="filter-chips" id="categoryChips">
+            <button class="chip active" data-cat="All">All</button>
+            <button class="chip" data-cat="App">App</button>
+            <button class="chip" data-cat="Survey">Survey</button>
+            <button class="chip" data-cat="Social">Social</button>
+          </div>
+          <div class="task-list" id="taskList"></div>
+        </section>
+
+        <!-- DAILY & SPIN -->
+        <section class="section-view" id="view-rewards">
+          <div class="two-col">
+            <div class="card">
+              <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">Daily Check-In</h3>
+              <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 14px;">Rozana check-in karke +50 coins claim karein.</p>
+              <button class="btn btn-primary" id="checkinBtn">Claim Daily +50 Coins</button>
+            </div>
+            <div class="card">
+              <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">Lucky Spin</h3>
+              <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 14px;">Spin karke 10 se 150 coins tak jeetein.</p>
+              <button class="btn btn-primary" id="spinBtn">Spin Now</button>
+              <div id="spinResult" style="margin-top: 10px; font-size: 0.86rem; color: var(--accent-cyan-bright);"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- WALLET & REFER -->
+        <section class="section-view" id="view-wallet">
+          <div class="two-col">
+            <div class="card">
+              <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 12px;">Demo Withdraw Request</h3>
+              <form id="withdrawForm">
+                <div class="form-group">
+                  <label class="form-label">UPI / Wallet ID</label>
+                  <input type="text" class="form-control" id="withdrawTarget" placeholder="demo@upi" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Coins Amount</label>
+                  <input type="number" class="form-control" id="withdrawAmount" min="100" value="100" required />
+                </div>
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 8px;">Refer &amp; Earn</h3>
+              <p style="color: var(--text-secondary); font-size: 0.86rem; margin-bottom: 12px;">Apna referral code copy karein ya test bonus claim karein.</p>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-secondary" id="copyRefBtn">Copy Code</button>
+                <button class="btn btn-primary" id="claimRefBtn">Test +100 Ref Bonus</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 1.1rem; font-weight: 800;">Recent History</h3>
+            <div class="tx-list" id="txList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="active" data-tab="home">Home</button>
+    <button data-tab="tasks">Tasks</button>
+    <button data-tab="rewards">Spin</button>
+    <button data-tab="wallet">Wallet</button>
+  </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'earnhub_state_v1';
+    const TASKS = [
+      { id: 't1', title: 'Install Demo Finance App', desc: 'App open karke 30 seconds explore karein.', cat: 'App', reward: 120 },
+      { id: 't2', title: 'Quick Student Feedback Survey', desc: '4 short questions ka jawab dein.', cat: 'Survey', reward: 80 },
+      { id: 't3', title: 'Share EarnHub Link', desc: 'Apna referral code share karke task complete karein.', cat: 'Social', reward: 60 },
+      { id: 't4', title: 'Try Dark UI Widget', desc: 'Dashboard widgets check karein.', cat: 'App', reward: 90 }
+    ];
+
+    let state = {
+      coins: 250,
+      completedIds: [],
+      streak: 1,
+      lastCheckin: '',
+      refBonus: 0,
+      refCode: 'EARN2026',
+      history: [{ title: 'Welcome Bonus', delta: '+250', time: 'Initial' }]
+    };
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && typeof saved.coins === 'number') state = { ...state, ...saved };
+    } catch (e) {}
+
+    let activeTab = 'home';
+    let activeCat = 'All';
+    let searchQuery = '';
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.section-view').forEach(s => s.classList.toggle('active', s.id === 'view-' + tab));
+      document.querySelectorAll('.nav-item, .bottom-nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function addCoins(amount, title) {
+      state.coins += amount;
+      state.history.unshift({
+        title,
+        delta: (amount >= 0 ? '+' : '') + amount,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      state.history = state.history.slice(0, 12);
+      saveState();
+      renderAll();
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      const filtered = TASKS.filter(t => {
+        const catMatch = activeCat === 'All' || t.cat === activeCat;
+        const qMatch = !searchQuery || t.title.toLowerCase().includes(searchQuery) || t.desc.toLowerCase().includes(searchQuery);
+        return catMatch && qMatch;
+      });
+
+      list.innerHTML = filtered.map(t => {
+        const done = state.completedIds.includes(t.id);
+        return `
+          <div class="task-card">
+            <div class="task-top">
+              <div class="task-icon">${t.cat[0]}</div>
+              <div>
+                <div style="font-size: 0.72rem; color: var(--accent-cyan-bright); font-weight: 700;">${t.cat}</div>
+                <div style="font-size: 1rem; font-weight: 700;">${t.title}</div>
+                <div style="font-size: 0.84rem; color: var(--text-secondary); margin-top: 4px;">${t.desc}</div>
+              </div>
+            </div>
+            <div class="task-bottom">
+              <span class="reward-badge">+${t.reward} Coins</span>
+              <button class="btn ${done ? 'btn-secondary' : 'btn-primary'}" ${done ? 'disabled' : ''} onclick="completeTask('${t.id}')">
+                ${done ? 'Completed' : 'Claim Reward'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('') || '<div class="card">Koi matching task nahi mila.</div>';
+    }
+
+    window.completeTask = function(id) {
+      if (state.completedIds.includes(id)) return;
+      const task = TASKS.find(t => t.id === id);
+      if (!task) return;
+      state.completedIds.push(id);
+      addCoins(task.reward, task.title);
+      showToast(`+${task.reward} coins added!`);
+    };
+
+    function renderAll() {
+      document.getElementById('topCoins').textContent = state.coins;
+      document.getElementById('heroCoins').textContent = state.coins;
+      document.getElementById('statBalance').textContent = state.coins;
+      document.getElementById('statCompleted').textContent = state.completedIds.length;
+      document.getElementById('statStreak').textContent = state.streak + ' Days';
+      document.getElementById('statRef').textContent = state.refBonus;
+      document.getElementById('refCodeDisplay').textContent = state.refCode;
+
+      document.getElementById('txList').innerHTML = state.history.map(h => `
+        <div class="tx-item">
+          <div>
+            <div style="font-weight: 700;">${h.title}</div>
+            <div style="font-size: 0.75rem; color: var(--text-muted);">${h.time}</div>
+          </div>
+          <strong style="color: ${h.delta.startsWith('-') ? '#fbbf24' : '#34d399'};">${h.delta}</strong>
+        </div>
+      `).join('');
+
+      renderTasks();
+    }
+
+    document.querySelectorAll('.nav-item, .bottom-nav button').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.getElementById('menuToggle').addEventListener('click', () => {
+      document.getElementById('sidebar').classList.toggle('open');
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      switchTab('tasks');
+      renderTasks();
+    });
+
+    document.querySelectorAll('#categoryChips .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#categoryChips .chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCat = chip.dataset.cat;
+        renderTasks();
+      });
+    });
+
+    document.getElementById('checkinBtn').addEventListener('click', () => {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.lastCheckin === today) {
+        showToast('Aaj ka check-in already claim ho chuka hai!');
+        return;
+      }
+      state.lastCheckin = today;
+      state.streak += 1;
+      addCoins(50, 'Daily Check-In');
+      showToast('Daily Check-In: +50 coins!');
+    });
+
+    document.getElementById('spinBtn').addEventListener('click', () => {
+      const prizes = [10, 25, 50, 75, 100, 150];
+      const won = prizes[Math.floor(Math.random() * prizes.length)];
+      addCoins(won, 'Lucky Spin');
+      document.getElementById('spinResult').textContent = `Aapne Spin mein ${won} coins jeete!`;
+      showToast(`Spin reward: +${won} coins!`);
+    });
+
+    document.getElementById('withdrawForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const amt = parseInt(document.getElementById('withdrawAmount').value, 10);
+      if (!amt || amt <= 0 || amt > state.coins) {
+        showToast('Insufficient balance ya invalid amount!');
+        return;
+      }
+      addCoins(-amt, 'Demo Withdraw');
+      showToast(`${amt} coins ka demo withdraw log ho gaya.`);
+    });
+
+    document.getElementById('copyRefBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(state.refCode);
+      showToast('Referral code copy ho gaya!');
+    });
+
+    document.getElementById('claimRefBtn').addEventListener('click', () => {
+      state.refBonus += 100;
+      addCoins(100, 'Referral Bonus');
+      showToast('+100 Referral bonus added!');
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
